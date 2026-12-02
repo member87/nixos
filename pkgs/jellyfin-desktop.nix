@@ -9,12 +9,12 @@
   # A build-linux-appimage run on main. Upstream has no releases, and a branch URL changes
   # under a fixed hash, so pin the run; scripts/nightly-update.sh moves it to the newest one
   # (GitHub drops artifacts after 90 days).
-  version = "unstable-2026-11-24";
-  runId = "45313233142";
+  version = "unstable-2026-12-02";
+  runId = "46777357751";
 
   artifact = fetchurl {
     url = "https://nightly.link/andrewrabert/jellium-desktop/actions/runs/${runId}/linux-appimage-x86_64.zip";
-    hash = "sha256-HwXcrDEOnJ9k+uoRBRyXI/wlUuVDikMh8lcqb3gBzeg=";
+    hash = "sha256-QFVaGJGlZ+JsBSD3mTFQr0j4ftkowDnEHc7VBfw3W14=";
   };
 
   src = stdenvNoCC.mkDerivation {
