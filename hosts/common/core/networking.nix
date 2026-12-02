@@ -25,8 +25,8 @@
     Scan.MaximumPeriodicScanInterval = 60;
   };
 
-  fileSystems."/mnt/nas" = {
-    device = "nas-nfs.lab.jackhumes.com:/volume1/photos";
+  fileSystems."/mnt/nas/kubernetes" = {
+    device = "nas-nfs.lab.jackhumes.com:/volume1/kubernetes";
     fsType = "nfs";
     options = [
       "nfsvers=3"
