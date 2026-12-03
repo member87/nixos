@@ -10,11 +10,11 @@
   # under a fixed hash, so pin the run; scripts/nightly-update.sh moves it to the newest one
   # (GitHub drops artifacts after 90 days).
   version = "unstable-2026-12-02";
-  runId = "46777357751";
+  runId = "46863493649";
 
   artifact = fetchurl {
     url = "https://nightly.link/andrewrabert/jellium-desktop/actions/runs/${runId}/linux-appimage-x86_64.zip";
-    hash = "sha256-QFVaGJGlZ+JsBSD3mTFQr0j4ftkowDnEHc7VBfw3W14=";
+    hash = "sha256-ZNguWaDGu8OceVNq9Wh3T8dROOgF/CrnXuQVW96M7Wk=";
   };
 
   src = stdenvNoCC.mkDerivation {
