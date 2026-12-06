@@ -59,74 +59,65 @@
 }: let
   version = "2026.1127.15710";
 
-  # Upstream's cmake fetches a pre-built ffmpeg from LizardByte/build-deps at
-  # configure time, which the sandbox cannot do, so it is fetched here and
-  # passed in via FFMPEG_PREPARED_BINARIES. The tag must match BUILD_DEPS_TAG
-  # in the release's package-lock.cmake. The bundle also ships the NV codec
-  # and Vulkan headers, so the build_deps git repository is never needed.
-  buildDepsTag = "v2026.1017.131201";
+  # Upstream's cmake fetches its third-party sources at configure time, which the
+  # sandbox cannot do, so they are fetched here. Each one is pinned in pins.json to
+  # the value of its `lock` variable in the release's package-lock.cmake;
+  # scripts/nightly-update.sh re-syncs the file after every version bump.
+  pins = lib.importJSON ./pins.json;
+
+  # The pre-built ffmpeg from LizardByte/build-deps, passed in via
+  # FFMPEG_PREPARED_BINARIES. The bundle also ships the NV codec and Vulkan
+  # headers, so the build_deps git repository is never needed.
   ffmpegPrebuilt = fetchzip {
-    url = "https://github.com/LizardByte/build-deps/releases/download/${buildDepsTag}/Linux-x86_64-ffmpeg.tar.gz";
-    hash = "sha256-ZFtxcQvlC8k4Nv3HOV5CVhV1F8Yz0McJ98oQ6Gs2slU=";
+    url = "https://github.com/LizardByte/build-deps/releases/download/${pins.build_deps.ref}/Linux-x86_64-ffmpeg.tar.gz";
+    inherit (pins.build_deps) hash;
   };
 
-  # The remaining third-party sources are CPM packages that cmake would clone
-  # at configure time. Each one is pinned to the tag or commit in the release's
-  # package-lock.cmake and handed to CPM through CPM_<name>_SOURCE, which makes
-  # it use the directory instead of downloading. Boost, nlohmann_json and
-  # wayland-protocols come from nixpkgs instead, and the Windows/macOS-only
-  # packages (nvapi, ViGEmClient, TPCircularBuffer) are never requested.
-  cpmSources = {
-    glad = fetchFromGitHub {
+  # The remaining third-party sources are CPM packages, handed to CPM through
+  # CPM_<name>_SOURCE, which makes it use the directory instead of downloading.
+  # Boost, nlohmann_json and wayland-protocols come from nixpkgs instead, and the
+  # Windows/macOS-only packages (nvapi, ViGEmClient, TPCircularBuffer) are never
+  # requested.
+  cpmSources = lib.mapAttrs (name: args:
+    fetchFromGitHub ({
+        rev = pins.${name}.ref;
+        inherit (pins.${name}) hash;
+      }
+      // args)) {
+    glad = {
       owner = "Dav1dde";
       repo = "glad";
-      tag = "v2.0.8";
-      hash = "sha256-aWqqOtNbaWMIKN1KAnXfTbDOgcZ87XaXwVGVgePzLDE=";
     };
-    libdisplaydevice = fetchFromGitHub {
+    libdisplaydevice = {
       owner = "LizardByte";
       repo = "libdisplaydevice";
-      tag = "v2026.1008.124543";
-      hash = "sha256-uiJ/IoVKcu7RR+p1IPOXBykpLMKoyZ+bMCLH0EHuGjw=";
     };
     # Its lizardbyte-common submodule is only built for Windows or tests.
-    libvirtualhid = fetchFromGitHub {
+    libvirtualhid = {
       owner = "LizardByte";
       repo = "libvirtualhid";
-      rev = "dd8153df338c6fb399ea4a048fa97b4c536f12a0";
-      hash = "sha256-Ea8JvcezyUd/K0qP3nVBOYUH5MfOCEsTtTm1y3Iw1u0=";
     };
     # Sunshine builds ENet from the enet submodule and uses nanors for FEC.
-    moonlight-common-c = fetchFromGitHub {
+    moonlight-common-c = {
       owner = "moonlight-stream";
       repo = "moonlight-common-c";
-      rev = "b4ee1cea3d19e13c0b37c26585e6b1ee174effcb";
-      hash = "sha256-l4UMlfY523DhcuMDOHnYVYLRs2PxPrj7J2fiMveGvXk=";
       fetchSubmodules = true;
     };
-    plasma_wayland_protocols = fetchFromGitHub {
+    plasma_wayland_protocols = {
       owner = "KDE";
       repo = "plasma-wayland-protocols";
-      tag = "v1.23.0";
-      hash = "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw=";
     };
-    simple_web_server = fetchFromGitHub {
+    simple_web_server = {
       owner = "LizardByte-infrastructure";
       repo = "Simple-Web-Server";
-      rev = "546895a93a29062bb178367b46c7afb72da9881e";
-      hash = "sha256-sIuZUqpK8eiPs1wIlE8hJgtynEoYpLxMaWxQGviifME=";
     };
-    tray = fetchFromGitHub {
+    tray = {
       owner = "LizardByte";
       repo = "tray";
-      tag = "v2026.1117.200659";
-      hash = "sha256-BOIzv/dKYoMqMJoWAPSy98Dmq27V8oudMeviHCTf+DQ=";
     };
-    wlr_protocols = fetchFromGitHub {
+    wlr_protocols = {
       owner = "LizardByte-infrastructure";
       repo = "wlr-protocols";
-      rev = "1106a4a1c57562ddd438c547da4c0d6dc150d624";
-      hash = "sha256-xM+VjQ0ngYm3NLhAGKY6qrm2FFngUvpVe5Q0FudgD4g=";
     };
   };
 in
@@ -309,6 +300,13 @@ in
 
     doInstallCheck = true;
     nativeInstallCheckInputs = [udevCheckHook];
+
+    passthru = {
+      # Lets nix-update refresh npmDepsHash when it bumps the version.
+      inherit (finalAttrs.ui) npmDeps;
+      # Every pins.json entry by name, for the nightly updater to rebuild its hash.
+      pins = cpmSources // {build_deps = ffmpegPrebuilt;};
+    };
 
     meta = {
       description = "Game stream host for Moonlight";

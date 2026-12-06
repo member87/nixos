@@ -143,22 +143,23 @@ in {
     name = "nix server";
     map = "italy";
     maxCars = 10;
+    # The nightly updater moves each download?version= to the resource's newest version.
     clientMods = {
-      # UI app showing power, weight and power-to-weight ratio, v2.2.
+      # UI app showing power, weight and power-to-weight ratio.
       # https://www.beamng.com/resources/simple-power-weight-ratio.23693/
       simple_power_weight_ratio = pkgs.fetchurl {
         name = "simple_power_weight_ratio.zip";
         url = "https://www.beamng.com/resources/simple-power-weight-ratio.23693/download?version=69578";
         hash = "sha256-lIWbai1TZZ54tHXXdptYSi+E/vXsw+8ThcIWbgLaz94=";
       };
-      # 2020 Hirochi CCF, Rework 1.2.5.2.
+      # 2020 Hirochi CCF, Rework.
       # https://www.beamng.com/resources/2020-hirochi-ccf.29318/
       hirochi_ccf = pkgs.fetchurl {
         name = "hirochi_ccf.zip";
         url = "https://www.beamng.com/resources/2020-hirochi-ccf.29318/download?version=74976";
         hash = "sha256-4l85Io7xf/sIDjHiPU+qJjeft+KsjzQrDJmM9vhaxBA=";
       };
-      # UK emergency service pack 1.3: Met Police, LAS and LFB skins and configs for the
+      # UK emergency service pack: Met Police, LAS and LFB skins and configs for the
       # ETK 800, Vivace and van. Its Gavril Scout (fullsuv) configs need LucasBE's paid Scout.
       # https://www.beamng.com/resources/uk-emergency-service-pack.26331/
       uk_emergency_service_pack = pkgs.fetchurl {
@@ -166,7 +167,7 @@ in {
         url = "https://www.beamng.com/resources/uk-emergency-service-pack.26331/download?version=46215";
         hash = "sha256-oW9FfvPfZJ9dyRxzZgJMiHsm2fK9Q/DY5TMZGQ0vC/I=";
       };
-      # FallGems config pack V3.2: over 2500 configs for vanilla vehicles.
+      # FallGems config pack: over 2500 configs for vanilla vehicles.
       # https://www.beamng.com/resources/fallgems-config-pack-over-2500-non-modded-configs.27968/
       fallgems_config_pack = pkgs.fetchurl {
         name = "fallgems_config_pack.zip";

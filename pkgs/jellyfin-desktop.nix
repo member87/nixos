@@ -12,12 +12,13 @@
   version = "unstable-2026-12-02";
   runId = "46863493649";
 
-  artifact = fetchurl {
+  # The artifact is the package's src so the nightly updater can read its URL and hash.
+  src = fetchurl {
     url = "https://nightly.link/andrewrabert/jellium-desktop/actions/runs/${runId}/linux-appimage-x86_64.zip";
     hash = "sha256-ZNguWaDGu8OceVNq9Wh3T8dROOgF/CrnXuQVW96M7Wk=";
   };
 
-  src = stdenvNoCC.mkDerivation {
+  appimage = stdenvNoCC.mkDerivation {
     pname = "${pname}-appimage";
     inherit version;
 
@@ -26,7 +27,7 @@
 
     installPhase = ''
       runHook preInstall
-      unzip ${artifact} -d appimage
+      unzip ${src} -d appimage
       install -Dm0755 appimage/*.AppImage $out
       runHook postInstall
     '';
@@ -34,12 +35,13 @@
 
   # Upstream no longer bundles glibc, so the AppImage runs on the FHS env's own.
   appimageContents = appimageTools.extract {
-    inherit pname version src;
+    inherit pname version;
+    src = appimage;
   };
 in
   appimageTools.wrapAppImage {
-    inherit pname version;
-    src = appimageContents;
+    inherit pname version src;
+    contents = appimageContents;
 
     # MangoHud's session-wide Vulkan layer hooks mpv's swapchain and crashes the player
     # (ImGui assert in create_fonts on resize, segfault in NewFrame on present).

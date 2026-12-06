@@ -4,11 +4,11 @@
   appimageTools,
 }: let
   pname = "moonfin";
-  version = "2.1.0";
+  version = "3.1.1";
 
   src = fetchurl {
     url = "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/${version}/Moonfin_Linux_v${version}.AppImage";
-    hash = "sha256-kMvxA6MfTJv9TM/g790oGWQjrlHGI+DMgFpYVhjfb8Q=";
+    hash = "sha256-B8yr0eDmJuizzjKuqwZ92cE0aFWwQB4HynMs6pM08tc=";
   };
 
   appimageContents = appimageTools.extract {
@@ -23,8 +23,9 @@
   };
 in
   appimageTools.wrapAppImage {
-    inherit pname version;
-    src = appimageContents;
+    # src stays the AppImage so nix-update can bump it; contents is what runs.
+    inherit pname version src;
+    contents = appimageContents;
 
     extraPkgs = pkgs: [
       pkgs.harfbuzzFull

@@ -24,4 +24,6 @@
 
 A builder in the home-ops cluster (`apps/nix-cache`) runs `nix flake update` every night at 01:00 and builds every host. It pushes what no public cache has to `https://nix-cache.lab.jackhumes.com/jackhumes`, then commits the new `flake.lock` to `main` as `chore(flake): update inputs`. At 05:00 both hosts upgrade from `github:member87/nixos` through `system.autoUpgrade` (`hosts/common/core/nix-cache.nix`), Home Manager included. The Grafana dashboard *Nix Cache* shows the build.
 
+Before building, it runs `scripts/nightly-update.sh`, which bumps what `flake.lock` doesn't pin: the packages in `pkgs/` (versions and hashes, through nix-update), flake inputs pinned to a release tag (vicinae) and the BeamMP client mods. To track something new, add a line to the `updates` list at the bottom of the script. nixpkgs-stable's release branch is moved by hand.
+
 `main` moves every night, so run `git pull` before `nh os switch`. Switching from an older local `flake.lock` rolls the machine back to older inputs.

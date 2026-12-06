@@ -1,0 +1,47 @@
+{
+  "build_deps": {
+    "lock": "BUILD_DEPS_TAG",
+    "ref": "v2026.1017.131201",
+    "hash": "sha256-ZFtxcQvlC8k4Nv3HOV5CVhV1F8Yz0McJ98oQ6Gs2slU="
+  },
+  "glad": {
+    "lock": "GLAD_TAG",
+    "ref": "v2.0.8",
+    "hash": "sha256-aWqqOtNbaWMIKN1KAnXfTbDOgcZ87XaXwVGVgePzLDE="
+  },
+  "libdisplaydevice": {
+    "lock": "LIBDISPLAYDEVICE_TAG",
+    "ref": "v2026.1008.124543",
+    "hash": "sha256-uiJ/IoVKcu7RR+p1IPOXBykpLMKoyZ+bMCLH0EHuGjw="
+  },
+  "libvirtualhid": {
+    "lock": "LIBVIRTUALHID_COMMIT",
+    "ref": "dd8153df338c6fb399ea4a048fa97b4c536f12a0",
+    "hash": "sha256-Ea8JvcezyUd/K0qP3nVBOYUH5MfOCEsTtTm1y3Iw1u0="
+  },
+  "moonlight-common-c": {
+    "lock": "MOONLIGHT_COMMON_C_COMMIT",
+    "ref": "b4ee1cea3d19e13c0b37c26585e6b1ee174effcb",
+    "hash": "sha256-l4UMlfY523DhcuMDOHnYVYLRs2PxPrj7J2fiMveGvXk="
+  },
+  "plasma_wayland_protocols": {
+    "lock": "PLASMA_WAYLAND_PROTOCOLS_TAG",
+    "ref": "v1.23.0",
+    "hash": "sha256-2Eqt0+24NEZSk3lEtvpkN5RGZ86EKi7/o4qovXk1hTw="
+  },
+  "simple_web_server": {
+    "lock": "SIMPLE_WEB_SERVER_COMMIT",
+    "ref": "546895a93a29062bb178367b46c7afb72da9881e",
+    "hash": "sha256-sIuZUqpK8eiPs1wIlE8hJgtynEoYpLxMaWxQGviifME="
+  },
+  "tray": {
+    "lock": "TRAY_TAG",
+    "ref": "v2026.1117.200659",
+    "hash": "sha256-BOIzv/dKYoMqMJoWAPSy98Dmq27V8oudMeviHCTf+DQ="
+  },
+  "wlr_protocols": {
+    "lock": "WLR_PROTOCOLS_COMMIT",
+    "ref": "1106a4a1c57562ddd438c547da4c0d6dc150d624",
+    "hash": "sha256-xM+VjQ0ngYm3NLhAGKY6qrm2FFngUvpVe5Q0FudgD4g="
+  }
+}
