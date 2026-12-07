@@ -16,8 +16,8 @@
   },
   "libvirtualhid": {
     "lock": "LIBVIRTUALHID_COMMIT",
-    "ref": "dd8153df338c6fb399ea4a048fa97b4c536f12a0",
-    "hash": "sha256-Ea8JvcezyUd/K0qP3nVBOYUH5MfOCEsTtTm1y3Iw1u0="
+    "ref": "bef56cead609cb5d181c85cf20f4f521f70061f2",
+    "hash": "sha256-i+eDN7rWDi7qk5cRG5HYFiPlmc2WG5hev7wY80WK47Y="
   },
   "moonlight-common-c": {
     "lock": "MOONLIGHT_COMMON_C_COMMIT",

@@ -35,7 +35,7 @@
 
     # No nixpkgs follows, so the package matches vicinae.cachix.org instead of building here.
     # Pinned to a release tag; move it to a newer tag to update.
-    vicinae.url = "github:vicinaehq/vicinae/v0.29.2";
+    vicinae.url = "github:vicinaehq/vicinae/v0.31.0";
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";
       inputs.nixpkgs.follows = "nixpkgs";
