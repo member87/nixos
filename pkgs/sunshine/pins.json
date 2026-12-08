@@ -1,8 +1,8 @@
 {
   "build_deps": {
     "lock": "BUILD_DEPS_TAG",
-    "ref": "v2026.1017.131201",
-    "hash": "sha256-ZFtxcQvlC8k4Nv3HOV5CVhV1F8Yz0McJ98oQ6Gs2slU="
+    "ref": "v2026.1207.15500",
+    "hash": "sha256-wRkwffnn//be2Bh68im9Voz8TUcKitDdt5GuePls4iw="
   },
   "glad": {
     "lock": "GLAD_TAG",
