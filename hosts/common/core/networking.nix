@@ -36,4 +36,16 @@
       "x-systemd.idle-timeout=600"
     ];
   };
+
+  fileSystems."/mnt/nas/photos" = {
+    device = "nas-nfs.lab.jackhumes.com:/volume1/photos";
+    fsType = "nfs";
+    options = [
+      "nfsvers=3"
+      "_netdev"
+      "nofail"
+      "x-systemd.automount"
+      "x-systemd.idle-timeout=600"
+    ];
+  };
 }
