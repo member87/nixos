@@ -17,8 +17,11 @@
     # cannot load Mesa's radeonsi_drv_video.so, which exports
     # __vaDriverInit_1_24, so mpv silently falls back to software decoding.
     # Drop it so the FHS env's libva (NixOS driver path, current API) is used.
+    # Up to 3.1.x it sat in lib/ (libva*.so*), from 3.2.0 in lib/libva/. The
+    # glob matching nothing fails the build, so a release that stops bundling
+    # it is noticed.
     postExtract = ''
-      rm $out/lib/libva.so* $out/lib/libva-*.so*
+      rm -r $out/lib/libva*
     '';
   };
 in
