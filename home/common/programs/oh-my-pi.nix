@@ -15,6 +15,7 @@
     settings = {
       setupVersion = 3;
       theme.dark = "dark-gruvbox";
+      theme.light = "dark-gruvbox";
       composer.shape = "box";
       dev.autoqaConsent = "denied";
       hideThinkingBlock = true;
