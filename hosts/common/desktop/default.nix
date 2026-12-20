@@ -67,6 +67,7 @@
     ghostty
     google-chrome
     gphoto2
+    inkscape
     jellyfin-desktop
     ledger-live-desktop
     libnotify
