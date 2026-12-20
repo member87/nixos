@@ -6,7 +6,13 @@
   programs.nixcord = {
     enable = true;
 
-    discord.vencord.enable = true; # Standard Vencord
+    discord.electron = {
+      enable = true;
+      clientMod = "vencord";
+    };
+
+    # Native Phoenix client, runs alongside the Electron one; does not load Vencord.
+    discord.phoenix.enable = true;
 
     config = {
       themeLinks = [
