@@ -59,12 +59,21 @@ pkg_file() {
 github() {
   local auth=()
   [ -z "${GITHUB_TOKEN:-}" ] || auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
-  curl -fsSL "${auth[@]}" "https://api.github.com/$1"
+  curl -fsSL --retry 4 --retry-all-errors --retry-delay 15 "${auth[@]}" "https://api.github.com/$1"
 }
 
-# prefetch URL: the hash fetchurl wants for URL.
+# prefetch URL: the hash fetchurl wants for URL. Nix's own download retries are
+# milliseconds apart, so a short outage upstream (nightly.link answered HTTP 500 at 01:00
+# on 2026-12-21) failed the whole nightly run; back off for up to ten minutes instead.
 prefetch() {
-  nix store prefetch-file --json --name source "$1" | jq -er .hash
+  local attempt
+  for attempt in 1 2 3 4 5; do
+    nix store prefetch-file --json --name source "$1" | jq -er .hash && return 0
+    [ "$attempt" -lt 5 ] || break
+    echo "prefetch $1: attempt $attempt failed, retrying in $((attempt * 60))s" >&2
+    sleep $((attempt * 60))
+  done
+  return 1
 }
 
 # fod_hash ATTR: the real hash of a fixed-output derivation whose hash is set to "".
