@@ -57,7 +57,7 @@
   coreutils,
   udevCheckHook,
 }: let
-  version = "2026.1216.54335";
+  version = "2026.1221.134454";
 
   # Upstream's cmake fetches its third-party sources at configure time, which the
   # sandbox cannot do, so they are fetched here. Each one is pinned in pins.json to
@@ -134,7 +134,7 @@ in
       owner = "SunshineStream";
       repo = "Sunshine";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-Mw30qqsxwGBB2JL9jtzbLn6hY6Ejn2XZO5wgireqSdI=";
+      hash = "sha256-87TT6o0jFslRS+Cf7mmJKdXVE08SlYbZR2t7Dm7giTc=";
       fetchSubmodules = true;
     };
 
@@ -144,7 +144,7 @@ in
     ui = buildNpmPackage {
       inherit (finalAttrs) src version;
       pname = "sunshine-ui";
-      npmDepsHash = "sha256-5F2OisztHv3mNKqyitHPqTLaP9I/atD90KsEaRqIhTs=";
+      npmDepsHash = "sha256-Zu905XuVpzVF+K5GIe5AAHuz0RqLsKionjgxB8aW49o=";
 
       installPhase = ''
         runHook preInstall

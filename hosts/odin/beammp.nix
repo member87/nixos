@@ -171,8 +171,8 @@ in {
       # https://www.beamng.com/resources/fallgems-config-pack-over-2500-non-modded-configs.27968/
       fallgems_config_pack = pkgs.fetchurl {
         name = "fallgems_config_pack.zip";
-        url = "https://www.beamng.com/resources/fallgems-config-pack-over-2500-non-modded-configs.27968/download?version=74184";
-        hash = "sha256-VsA9fv0Bd0K9Cwjmzb/VErjdcaMIOJx6mjZNinz9fXc=";
+        url = "https://www.beamng.com/resources/fallgems-config-pack-over-2500-non-modded-configs.27968/download?version=76345";
+        hash = "sha256-+rzJtkJEQ3bEOjl5JaV8TK3w+oJWvuQxTplHtN+5eoY=";
       };
     };
     tailcat = {

@@ -4,11 +4,11 @@
   appimageTools,
 }: let
   pname = "moonfin";
-  version = "3.1.1";
+  version = "3.2.0";
 
   src = fetchurl {
     url = "https://github.com/Moonfin-Client/Moonfin-Core/releases/download/${version}/Moonfin_Linux_v${version}.AppImage";
-    hash = "sha256-B8yr0eDmJuizzjKuqwZ92cE0aFWwQB4HynMs6pM08tc=";
+    hash = "sha256-1JbG/Xu4RjJTN90dOdg3c2hpZDQXedXtfNghnQj+fMk=";
   };
 
   appimageContents = appimageTools.extract {
