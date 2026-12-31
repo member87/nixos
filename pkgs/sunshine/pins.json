@@ -21,8 +21,8 @@
   },
   "moonlight-common-c": {
     "lock": "MOONLIGHT_COMMON_C_COMMIT",
-    "ref": "b9260364ceec3cdf41cd617aab11a7a0bdbdbc6c",
-    "hash": "sha256-F6/0Hwf/aMswrKhbz/rJtpQiPrlLTS6PB45c0dC29wo="
+    "ref": "44e770af3c04c440bca21856785bde3e936bf163",
+    "hash": "sha256-Gq0piyJQM6CQvA8OnK/VrhKYbbH6wzJsdi9e0k7HpU8="
   },
   "plasma_wayland_protocols": {
     "lock": "PLASMA_WAYLAND_PROTOCOLS_TAG",
