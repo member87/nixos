@@ -8,7 +8,7 @@
   autoPatchelfHook,
   stdenv,
 }: let
-  version = "19.9.1";
+  version = "19.9.2";
 in
   stdenvNoCC.mkDerivation {
     pname = "omp";
@@ -16,7 +16,7 @@ in
 
     src = fetchurl {
       url = "https://github.com/can1357/oh-my-pi/releases/download/v${version}/omp-linux-x64";
-      hash = "sha256-Wmw03WxEuCNZLbbh0BgU5vqhNQyjeJ2+gAq/T/bqbkY=";
+      hash = "sha256-c2GQBwJ1pJgNJ+WV/2PLajleTuk4+NKrZN/wlQcIgB8=";
     };
 
     dontUnpack = true;
